@@ -1,0 +1,6 @@
+<App>
+    <Window title="My App">
+        <Label text="Hello Shabbir" />
+        <Button text="Click Me" action="say_hello" />
+    </Window>
+</App>
