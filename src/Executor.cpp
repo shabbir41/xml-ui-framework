@@ -3,7 +3,7 @@
 
 #include <iostream>
 
-Executor::Executor(Backend &b) : backend(b) {}
+Executor::Executor() {}
 
 void Executor::registerAction(const std::string &name, ActionFn fn)
 {
@@ -17,32 +17,21 @@ void Executor::execute(const Node &root)
 
 void Executor::executeNode(const Node &node)
 {
-    if (node.name == "Window")
-    {
-        if (Validator::hasAttr(node, "title"))
-            backend.createWindow(node);
-    }
-    else if (node.name == "Label")
-    {
-        if (Validator::hasAttr(node, "text"))
-            backend.createLabel(node);
-    }
-    else if (node.name == "Button")
-    {
-        if (Validator::hasAttr(node, "action"))
-        {
-            backend.createButton(node);
-            const auto &actionName = node.attributes.at("action");
-            if (actions.count(actionName))
-                actions[actionName]();
-            else
-                std::cerr << "ERROR: Unknown Action" << actionName << std::endl;
-        }
-    }
-    else
-    {
-        std::cerr << "WARNING: UNKNOWN TAG <" << node.name << ">\n";
-    }
+    std::map<std::string, std::string> element;
+    element["type"] = node.name;
+    if (Validator::hasAttr(node, "title"))
+        element["title"] = node.attributes.find("title")->second;
+    if (Validator::hasAttr(node, "text"))
+        element["text"] = node.attributes.find("text")->second;
+    if (Validator::hasAttr(node, "id"))
+        element["id"] = node.attributes.find("id")->second;
+
+    ui_elements.push_back(element);
     for (auto &child : node.children)
         executeNode(child);
+}
+
+std::vector<std::map<std::string, std::string>> Executor::get_ui_elements()
+{
+    return ui_elements;
 }

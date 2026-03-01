@@ -22,3 +22,7 @@ app.exe
 # --- OS generated files ---
 .DS_Store
 Thumbs.db
+
+# --- Python Garbage ---
+venv/
+python/__pycache__/
